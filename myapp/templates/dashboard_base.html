@@ -1,0 +1,228 @@
+
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f4f6fb;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: linear-gradient(180deg, #0b1f5b, #132c8e);
+    position: fixed;
+    color: white;
+    padding: 30px 20px;
+}
+
+/* Logo */
+.sidebar h2 {
+    color: #f2c200;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: xx-large;
+    font-style: oblique;
+}
+
+/* Profile */
+.sidebar-profile {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sidebar-profile img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px solid #f2c200;
+    cursor: pointer;
+}
+
+.sidebar-profile p {
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+/* Links */
+.sidebar a {
+    display: block;
+    padding: 12px 15px;
+    margin: 8px 0;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-size: 18px;
+    font-style: oblique;
+}
+
+/* Hover */
+.sidebar a:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(5px);
+}
+
+/* Active */
+.sidebar a.active {
+    background: #f2c200;
+    color: black;
+    font-weight: bold;
+}
+
+/* Main */
+.main {
+    margin-left: 300px;
+    padding: 40px 50px;
+}
+
+/* Title */
+h2 {
+    color: #0b1f5b;
+    margin-bottom: 25px;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #0b1f5b;
+}
+
+.card p {
+    color: #555;
+}
+
+/* Modal background */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    padding-top: 100px;
+    left: 0; top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+}
+
+/* Image */
+.modal-content {
+    display: block;
+    margin: auto;
+    max-width: 80%;
+    max-height: 80hv;
+    border-radius: 10px;
+    border-radius: 10px;
+}
+
+/* Close button */
+.close {
+    position: absolute;
+    top: 30px;
+    right: 50px;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+
+<h2>Scope India</h2>
+
+<div id="imageModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImg">
+</div>
+
+<!-- Profile -->
+<div class="sidebar-profile">
+    {% if user.avatar %}
+        <img src="{{ user.avatar.url }}" onclick="openImage(this.src)">
+    {% else %}
+        <img src="https://via.placeholder.com/60">
+    {% endif %}
+    <p>{{ user.first_name }}</p>
+</div>
+
+<!-- Menu -->
+<a href="{% url 'dashboard' %}" class="{% if request.path == '/dashboard/' %}active{% endif %}">
+    🏠 Dashboard
+</a>
+
+<a href="{% url 'search_courses' %}" class="{% if request.path == '/search-courses/' %}active{% endif %}">
+    🔍 Search Courses
+</a>
+
+<a href="{% url 'my_courses' %}" class="{% if request.path == '/my-courses/' %}active{% endif %}">
+    📚 My Courses
+</a>
+
+<a href="{% url 'profile' %}" class="{% if request.path == '/profile/' %}active{% endif %}">
+    👤 Profile
+</a>
+
+<a href="{% url 'change_password' %}" class="{% if request.path == '/change-password/' %}active{% endif %}">
+    🔒 Change Password
+</a>
+
+<a href="{% url 'logout' %}">
+    🚪 Logout
+</a>
+
+
+</div>
+
+<!-- Main Content -->
+
+<div class="main">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>
+
+
+<script>
+function openImage(src) {
+    document.getElementById("imageModal").style.display = "block";
+    document.getElementById("modalImg").src = src;
+}
+
+document.querySelector(".close").onclick = function() {
+    document.getElementById("imageModal").style.display = "none";
+}
+</script>

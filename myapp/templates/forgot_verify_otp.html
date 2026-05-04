@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0b1f5b, #132c8e);
+}
+
+.card {
+    width: 420px;
+    margin: 100px auto;
+    background: #fff;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    text-align: center;
+}
+
+h2 {
+    color: #0b1f5b;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 2px solid #f2c200;
+    border-radius: 8px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, #f2c200, #ffd633);
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.message {
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.message.error {
+    background: #ffe5e5;
+    color: red;
+}
+
+.message.success {
+    background: #e6ffe6;
+    color: green;
+}
+</style>
+
+<div class="card">
+    <h2>Verify OTP</h2>
+
+
+{% for message in messages %}
+    <div class="message {{ message.tags }}">{{ message }}</div>
+{% endfor %}
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="otp" placeholder="Enter OTP" required>
+    <button type="submit">Verify OTP</button>
+</form>
+
+
+</div>
+
+{% endblock %}

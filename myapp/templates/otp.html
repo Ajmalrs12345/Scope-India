@@ -1,0 +1,71 @@
+<!-- <!DOCTYPE html>
+
+<html>
+<head>
+    <title>Verify OTP</title>
+    <style>
+        body {
+            background: #0a1a5e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial;
+        }
+
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        border: 3px solid gold;
+        text-align: center;
+    }
+
+    input {
+        padding: 10px;
+        width: 200px;
+        margin-top: 15px;
+        border-radius: 8px;
+        border: 2px solid gold;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: gold;
+        border: none;
+        cursor: pointer;
+    }
+</style>
+
+
+</head>
+<body>
+
+<div class="card">
+    <h2>Enter OTP</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="otp" placeholder="Enter OTP" required>
+        <br>
+        <button type="submit">Verify</button>
+    </form>
+</div>
+
+</body>
+</html> -->
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="otp" placeholder="Enter OTP" required>
+    <input type="password" name="password" placeholder="New Password" required>
+    <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+
+    <button type="submit">Confirm</button>
+</form>
+
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}

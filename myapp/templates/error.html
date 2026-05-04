@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Error</title>
+
+
+<style>
+    body {
+        background: #0a1a5e;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .card {
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 15px;
+        text-align: center;
+        border: 3px solid red;
+        width: 400px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        color: red;
+        margin-bottom: 15px;
+    }
+
+    p {
+        color: #333;
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 20px;
+        background: red;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: darkred;
+    }
+</style>
+
+
+</head>
+<body>
+
+<div class="card">
+    <h2>Something Went Wrong ❌</h2>
+
+
+<p>
+    {% if message %}
+        {{ message }}
+    {% else %}
+        An unexpected error occurred. Please try again.
+    {% endif %}
+</p>
+
+<a href="{% url 'registration' %}" class="btn">Go Back</a>
+
+
+</div>
+
+</body>
+</html>

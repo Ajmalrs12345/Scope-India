@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}SCOPE INDIA{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<header class="scope-header">
+
+    <!-- TOP HEADER -->
+    <div class="header-overlay">
+
+        <!-- LEFT -->
+        <div class="header-left">
+            <img src="{% static 'images/scopeindia-logo.webp' %}" class="logo">
+            <p class="iso-text">ISO 9001:2015 CERTIFIED COMPANY</p>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="header-right">
+            <img src="{% static 'images/google-rating-scope-india.webp' %}" class="rating-img">
+        </div>
+
+    </div>
+
+    <!-- NAV BAR -->
+    <nav class="scope-nav">
+
+        <a href="{% url 'home' %}"
+           class="{% if request.path == '/' %}active{% endif %} hero">
+           HERO
+        </a>
+
+        <!-- <a href="{% url 'courses' %}"
+           class="{% if 'courses' in request.path %}active{% endif %}">
+           COURSES
+        </a> -->
+
+        <a href="{% url 'registration' %}"
+           class="{% if 'registration' in request.path %}active{% endif %} register">
+           REGISTRATION
+        </a>
+
+        <!-- <a href="{% url 'placements' %}"
+           class="{% if 'placements' in request.path %}active{% endif %}">
+           PLACEMENTS
+        </a> -->
+
+        <a href="{% url 'about' %}"
+           class="{% if 'about' in request.path %}active{% endif %}">
+           ABOUT US
+        </a>
+
+        <a href="{% url 'login' %}"
+           class="{% if 'login' in request.path %}active{% endif %}">
+           LOGIN
+        </a>
+
+        <!-- <a href="{% url 'reviews' %}"
+           class="{% if 'reviews' in request.path %}active{% endif %}">
+           REVIEWS
+        </a> -->
+
+        <a href="{% url 'contact' %}"
+           class="{% if 'contact' in request.path %}active{% endif %}">
+           CONTACT US
+        </a>
+
+    </nav>
+
+</header>
+
+<!-- ================= CONTENT ================= -->
+<main class="site-main">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<!-- ================= SCOPE FOOTER ================= -->
+<footer class="scope-footer">
+
+    <!-- GOLD LINES -->
+    <div class="footer-gold-line"></div>
+    <div class="footer-gold-line thin"></div>
+
+    <!-- FOOTER CONTENT -->
+    <div class="footer-content">
+
+        <p class="footer-location">
+            We are located at Technopark TVM | Thampanoor TVM | Kochi, Kerala | Nagercoil, Tamil Nadu
+        </p>
+
+        <p class="footer-contacts">
+            9745936073 (TPK)&nbsp;&nbsp;&nbsp;
+            9745936073 (TVM)&nbsp;&nbsp;&nbsp;
+            7592939481 (EKM)&nbsp;&nbsp;&nbsp;
+            8075536185 (NGL)&nbsp;&nbsp;&nbsp;
+            info@scopeindia.org
+        </p>
+
+        <p class="footer-copy">
+            All Rights Reserved &nbsp; SCOPE INDIA &amp; SUFFIX E SOLUTIONS PRIVATE LIMITED
+            &nbsp; © 2007–2025 &nbsp; | &nbsp;
+            <a href="#">Privacy Policy</a> &nbsp; | &nbsp;
+            <a href="#">Blog</a>
+        </p>
+
+    </div>
+
+    <!-- SCROLL TOP -->
+    <a href="#" class="scroll-top">↑</a>
+
+</footer>
+</body>
+</html>

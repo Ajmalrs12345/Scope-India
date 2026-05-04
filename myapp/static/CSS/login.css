@@ -1,0 +1,120 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #002855, #00509d);
+    height: 100vh;
+}
+
+/* Center container */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+/* Login card */
+.login-box {
+    background: white;
+    padding: 40px;
+    width: 380px;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+/* Heading */
+.login-box h2 {
+    margin-bottom: 5px;
+    color: #002855;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: gray;
+    margin-bottom: 25px;
+}
+
+/* Inputs */
+.login-box input[type="email"],
+.login-box input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+}
+
+.login-box input:focus {
+    border-color: #00509d;
+    outline: none;
+}
+
+/* Options row */
+.options {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin: 10px 0 20px;
+}
+
+.options a {
+    text-decoration: none;
+    color: #00509d;
+}
+
+.options a:hover {
+    text-decoration: underline;
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #00509d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #003f7d;
+}
+
+/* Secondary button */
+.secondary-btn {
+    margin-top: 10px;
+    background: #ccc;
+    color: black;
+}
+
+.secondary-btn:hover {
+    background: #999;
+}
+
+/* Extra section */
+.extra {
+    margin-top: 20px;
+}
+
+/* Messages */
+.error {
+    color: red;
+    margin-top: 10px;
+}
+
+.success {
+    color: green;
+    margin-top: 10px;
+}
+
+/* Mobile responsive */
+@media (max-width: 500px) {
+    .login-box {
+        width: 90%;
+        padding: 25px;
+    }
+}

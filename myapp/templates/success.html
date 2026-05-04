@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <title>Registration Success</title>
+    <style>
+        body {
+            background: #0a1a5e;
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+
+    .card {
+        background: #fff;
+        padding: 40px;
+        border-radius: 15px;
+        text-align: center;
+        border: 3px solid gold;
+        width: 400px;
+    }
+
+    h2 {
+        color: #0a1a5e;
+    }
+
+    p {
+        margin-top: 15px;
+    }
+
+    .btn {
+        margin-top: 20px;
+        padding: 12px 20px;
+        background: gold;
+        border: none;
+        cursor: pointer;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+</style>
+
+
+</head>
+<body>
+
+<div class="card">
+    <h2>Registration Successful </h2>
+    <p>Please check your email to verify your account.</p>
+
+
+<a href="{% url 'registration' %}">
+    <button class="btn">Go Home</button>
+</a>
+
+
+</div>
+
+</body>
+</html>

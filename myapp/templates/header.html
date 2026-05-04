@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}SCOPE INDIA{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="scope-header">
+
+    <!-- TOP HEADER -->
+    <div class="header-overlay">
+
+        <!-- LEFT -->
+        <div class="header-left">
+            <img src="{% static 'images/scopeindia-logo.webp' %}" class="logo">
+            <p class="iso-text">ISO 9001:2015 CERTIFIED COMPANY</p>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="header-right">
+            <img src="{% static 'images/google-rating-scope-india.webp' %}" class="rating-img">
+        </div>
+
+    </div>
+
+    <!-- NAV BAR -->
+    <nav class="scope-nav">
+
+        <a href="{% url 'home' %}"
+           class="{% if request.path == '/' %}active{% endif %} hero">
+           HERO
+        </a>
+
+        <a href="{% url 'courses' %}"
+           class="{% if 'courses' in request.path %}active{% endif %}">
+           COURSES
+        </a>
+
+        <a href="{% url 'registration' %}"
+           class="{% if 'registration' in request.path %}active{% endif %} register">
+           REGISTRATION
+        </a>
+
+        <a href="{% url 'placements' %}"
+           class="{% if 'placements' in request.path %}active{% endif %}">
+           PLACEMENTS
+        </a>
+
+        <a href="{% url 'about' %}"
+           class="{% if 'about' in request.path %}active{% endif %}">
+           ABOUT US
+        </a>
+
+        <a href="{% url 'faq' %}"
+           class="{% if 'faq' in request.path %}active{% endif %}">
+           FAQ
+        </a>
+
+        <a href="{% url 'reviews' %}"
+           class="{% if 'reviews' in request.path %}active{% endif %}">
+           REVIEWS
+        </a>
+
+        <a href="{% url 'contact' %}"
+           class="{% if 'contact' in request.path %}active{% endif %}">
+           CONTACT US
+        </a>
+
+    </nav>
+
+</header>

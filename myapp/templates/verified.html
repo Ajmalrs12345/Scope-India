@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <title>Verified</title>
+    <style>
+        body {
+            background: #0a1a5e;
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+
+    .card {
+        background: #fff;
+        padding: 40px;
+        border-radius: 15px;
+        text-align: center;
+        border: 3px solid green;
+        width: 400px;
+    }
+
+    h2 {
+        color: green;
+    }
+
+    .btn {
+        margin-top: 20px;
+        padding: 12px 20px;
+        background: green;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+</style>
+
+
+</head>
+<body>
+
+<div class="card">
+    <h2>Email Verified ✅</h2>
+    <p>Your account has been successfully verified.</p>
+
+    <a href="{% url 'registration' %}" class="btn">Continue</a>
+
+</div>
+
+</body>
+</html>

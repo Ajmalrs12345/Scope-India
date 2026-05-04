@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/registration.css' %}">
+
+<!-- ===== YELLOW DIVIDER AFTER HEADER ===== -->
+<div class="yellow-divider"></div>
+
+<!-- ===== SECTION A : YOUR CAREER PARTNER ===== -->
+<section class="career-strip">
+    <h1>Course Registration at SCOPE INDIA</h1>
+</section>
+
+<!-- ===== SECTION B : CENTER FOR SOFTWARE ===== -->
+<section class="center-section">
+    <h2>Center for Software, Networking, & Cloud Education</h2>
+
+    <p>
+        One of India's best Training destinations for Software, Networking,
+        DevOps and Cloud Computing courses with 18 years of industrial experience.
+        Over 1,000 students find their dream careers each year, and we have
+        assisted more than 15,000 students so far.
+    </p>
+</section>
+
+
+<section class="register-section">
+
+    {% if messages %}
+        {% for message in messages %}
+            <div style="
+                margin: 20px auto;
+                padding: 12px;
+                width: 80%;
+                border-radius: 8px;
+                font-weight: bold;
+                text-align: center;
+
+                background-color:
+                {% if message.tags == 'error' %}#ffdddd
+                {% elif message.tags == 'success' %}#ddffdd
+                {% else %}#ddeeff{% endif %};
+
+                color:
+                {% if message.tags == 'error' %}red
+                {% elif message.tags == 'success' %}green
+                {% else %}blue{% endif %};
+            ">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <!-- First Name -->
+            <div class="form-card">
+                <label>First Name</label>
+                <input type="text" name="first_name" required>
+            </div>
+
+            <!-- Last Name -->
+            <div class="form-card">
+                <label>Last Name</label>
+                <input type="text" name="last_name" required>
+            </div>
+
+            <!-- Gender -->
+            <div class="form-card">
+                <label class="gender-label">Gender (required)</label>
+
+                <div class="gender-group">
+                    <label class="radio-item">
+                        <input type="radio" name="gender" value="Male" required>
+                        <span>Male</span>
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="gender" value="Female">
+                        <span>Female</span>
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="gender" value="Other">
+                        <span>Other</span>
+                    </label>    
+                </div>
+        </div>
+
+            <!-- DOB -->
+            <div class="form-card">
+                <label>Date of Birth</label>
+                <input type="date" name="dob" required>
+            </div>
+
+            <!-- Email -->
+            <div class="form-card">
+                <label>Email</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <!-- Phone -->
+            <div class="form-card">
+                <label>Phone</label>
+                <input type="text" name="phone" required>
+            </div>
+
+            <!-- Country -->
+            <div class="form-card">
+                <label>Country</label>
+                <input type="text" name="country" placeholder="Enter your country" required>
+                
+            </div>
+
+            <!-- State -->
+            <div class="form-card">
+                <label>State</label>
+                <input type="text" name="state" placeholder="Enter your state" required>
+            </div>
+
+            <!-- City -->
+            <div class="form-card">
+                <label>City</label>
+                <input type="text" name="city" placeholder="Enter your city" required>
+            </div>
+
+            <!-- Hobbies -->
+            <div class="form-card">
+            <label class="hobby-title">Hobbies (required)</label>
+
+                <div class="hobby-group">
+
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="hobbies" value="Reading">
+                        <span>Reading</span>
+                    </label>
+
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="hobbies" value="Gaming">
+                        <span>Gaming</span>
+                    </label>
+
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="hobbies" value="Sports">
+                        <span>Sports</span>
+                    </label>
+
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="hobbies" value="Music">
+                        <span>Music</span>
+                    </label>
+
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="hobbies" value="Traveling">
+                        <span>Traveling</span>
+                    </label>
+
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="hobbies" value="Photography">
+                        <span>Photography</span>
+                    </label>
+
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="hobbies" value="Cooking">
+                        <span>Cooking</span>
+                    </label>
+
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="hobbies" value="Dancing">
+                        <span>Dancing</span>
+                    </label>
+
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="hobbies" value="Drawing">
+                        <span>Drawing</span>
+                    </label>
+
+                </div>
+            </div>
+
+            <!-- Avatar -->
+            <div class="form-card">
+                <label>Upload Avatar</label>
+                <input type="file" name="avatar">
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn">Register</button>
+    </form>
+</section>
+{% endblock %}

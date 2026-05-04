@@ -1,0 +1,162 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+
+<h2>Edit Profile</h2>
+
+<div class="profile-card">
+
+
+<!-- Messages -->
+{% for message in messages %}
+    <div class="message {{ message.tags }}">
+        {{ message }}
+    </div>
+{% endfor %}
+
+<!-- Avatar -->
+<div class="avatar">
+    {% if user.avatar %}
+        <img src="{{ user.avatar.url }}">
+    {% else %}
+        <img src="https://via.placeholder.com/90">
+    {% endif %}
+</div>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="form-grid">
+
+        <input type="text" name="first_name" value="{{ user.first_name }}" placeholder="First Name">
+        <input type="text" name="last_name" value="{{ user.last_name }}" placeholder="Last Name">
+
+        <input type="email" value="{{ user.email }}" readonly>
+        <input type="text" name="phone" value="{{ user.phone }}" placeholder="Phone">
+
+        <input type="text" name="country" value="{{ user.country }}" placeholder="Country">
+        <input type="text" name="state" value="{{ user.state }}" placeholder="State">
+
+        <input type="text" name="city" value="{{ user.city }}" placeholder="City">
+        <input type="date" name="dob" value="{{ user.dob|date:'Y-m-d' }}">
+
+    </div>
+
+    <!-- Gender -->
+    <div class="radio-group">
+        <label>Gender:</label>
+        <label><input type="radio" name="gender" value="Male" {% if user.gender == "Male" %}checked{% endif %}> Male</label>
+        <label><input type="radio" name="gender" value="Female" {% if user.gender == "Female" %}checked{% endif %}> Female</label>
+    </div>
+
+    <!-- Hobbies -->
+    <div class="hobbies">
+        <label>Hobbies:</label>
+        <input type="text" name="hobbies" value="{{ user.hobbies }}">
+    </div>
+
+    <!-- Avatar Upload -->
+    <label>Avatar:</label>
+    <input type="file" name="avatar">
+    <button type="submit">Save Changes</button>
+
+</form>
+
+
+</div>
+
+<style>
+
+/* Card */
+.profile-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 700px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border: 2px solid #f2c200;
+}
+
+/* Avatar */
+.avatar {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.avatar img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid #f2c200;
+}
+
+/* Grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+/* Inputs */
+input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid #f2c200;
+    outline: none;
+}
+
+input:focus {
+    border-color: #0b1f5b;
+}
+
+input[type="file"] {
+    margin-top: 20px;
+}
+
+
+/* Radio */
+.radio-group {
+    margin-top: 15px;
+}
+
+/* Hobbies */
+.hobbies {
+    margin-top: 15px;
+}
+
+/* Button */
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, #f2c200, #ffd633);
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: linear-gradient(45deg, #e0b000, #ffcc00);
+}
+
+/* Messages */
+.message {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+}
+
+.message.success {
+    background: #e6ffe6;
+    color: green;
+}
+
+.message.error {
+    background: #ffe5e5;
+    color: red;
+}
+
+</style>
+
+{% endblock %}

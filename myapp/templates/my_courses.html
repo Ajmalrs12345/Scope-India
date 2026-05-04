@@ -1,0 +1,66 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+
+<h2>My Courses</h2>
+
+<div class="cards">
+
+{% for course in courses %}
+
+<div class="card">
+    <h3>{{ course.name }}</h3>
+    <p><strong>Duration:</strong> {{ course.duration }}</p>
+    <p><strong>Fee:</strong> ₹{{ course.fee }}</p>
+
+
+<a href="{% url 'remove_course' course.id %}">
+    <button class="remove-btn">Remove</button>
+</a>
+
+
+</div>
+{% empty %}
+<p>No courses enrolled</p>
+{% endfor %}
+
+</div>
+
+<style>
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 2px solid #f2c200;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.card h3 {
+    color: #0b1f5b;
+}
+
+.remove-btn {
+    margin-top: 10px;
+    padding: 10px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+</style>
+
+{% endblock %}
+
+
+

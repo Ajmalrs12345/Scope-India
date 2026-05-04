@@ -1,0 +1,244 @@
+
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+
+<!-- <h2>Available Courses</h2>
+
+<div class="table-container">
+
+<table>
+    <thead>
+        <tr>
+            <th>Course</th>
+            <th>Duration</th>
+            <th>Fee</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+
+<tbody>
+    {% for course in courses %}
+    <tr>
+        <td>{{ course.name }}</td>
+        <td>{{ course.duration }}</td>
+        <td>₹{{ course.fee }}</td>
+
+        <td>
+            {% if course in user.courses.all %}
+                <button class="enrolled-btn" disabled>Enrolled</button>
+            {% else %}
+                <a href="{% url 'enroll_course' course.id %}">
+                    <button class="enroll-btn">Enroll</button>
+                </a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
+
+
+</table>
+
+</div> -->
+
+<!-- 🔥 Enrolled Courses Section -->
+
+<!-- <h2 style="margin-top:40px;">My Enrolled Courses</h2>
+
+<div class="table-container">
+
+<table>
+    <thead>
+        <tr>
+            <th>Course</th>
+            <th>Duration</th>
+            <th>Fee</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+
+<tbody>
+    {% for course in user.courses.all %}
+    <tr>
+        <td>{{ course.name }}</td>
+        <td>{{ course.duration }}</td>
+        <td>₹{{ course.fee }}</td>
+
+        <td>
+            <a href="{% url 'remove_course' course.id %}">
+                <button class="remove-btn">Remove</button>
+            </a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No courses enrolled</td>
+    </tr>
+    {% endfor %}
+</tbody>
+
+
+</table>
+
+</div>
+
+<style>
+
+/* Container */
+.table-container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid #f2c200;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    margin-top: 20px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Header */
+thead {
+    background: linear-gradient(45deg, #0b1f5b, #132c8e);
+    color: white;
+}
+
+th {
+    padding: 12px;
+    text-align: left;
+}
+
+/* Rows */
+td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Hover */
+tr:hover {
+    background: #f9f9f9;
+}
+
+/* Buttons */
+button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Enroll */
+.enroll-btn {
+    background: #f2c200;
+    color: black;
+}
+
+.enroll-btn:hover {
+    background: #e0b000;
+}
+
+/* Enrolled */
+.enrolled-btn {
+    background: gray;
+    color: white;
+}
+
+/* Remove */
+.remove-btn {
+    background: red;
+    color: white;
+}
+
+.remove-btn:hover {
+    background: darkred;
+}
+
+</style> -->
+
+
+
+<h2>Available Courses</h2>
+
+<div class="cards">
+
+{% for course in courses %}
+
+<div class="card">
+    <h3>{{ course.name }}</h3>
+    <p><strong>Duration:</strong> {{ course.duration }}</p>
+    <p><strong>Fee:</strong> ₹{{ course.fee }}</p>
+
+{% if course in user.courses.all %}
+    <button disabled style="background:gray;">Enrolled</button>
+{% else %}
+    <a href="{% url 'enroll_course' course.id %}">
+        <button>Enroll</button>
+    </a>
+{% endif %}
+
+
+</div>
+{% endfor %}
+
+</div>
+
+<!-- 🔥 Enrolled Courses Section -->
+
+<h2 style="margin-top:40px;">My Enrolled Courses</h2>
+
+<div class="cards">
+
+{% for course in user.courses.all %}
+
+<div class="card">
+    <h3>{{ course.name }}</h3>
+    <p>{{ course.duration }}</p>
+    <p>₹{{ course.fee }}</p>
+
+<a href="{% url 'remove_course' course.id %}">
+    <button style="background:red; color:white;">Remove</button>
+</a>
+
+
+</div>
+{% empty %}
+<p>No enrolled courses yet</p>
+{% endfor %}
+
+</div>
+
+<style>
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 2px solid #f2c200;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f2c200;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+</style> 
+
+{% endblock %}

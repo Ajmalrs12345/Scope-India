@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+body { background:#0b1f5b; font-family:Arial; }
+
+.container {
+    width:400px; margin:80px auto; background:#fff;
+    padding:30px; border-radius:12px;
+    text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+input {
+    width:100%; padding:10px; margin:10px 0;
+    border:2px solid #f2c200; border-radius:6px;
+}
+
+button {
+    width:100%; padding:12px;
+    background:#f2c200; border:none; border-radius:6px;
+    font-weight:bold; cursor:pointer;
+}
+</style>
+
+<div class="container">
+    <h2>First Time Login</h2>
+
+
+{% for message in messages %}
+    <p style="color:red;">{{ message }}</p>
+{% endfor %}
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="email" name="email" placeholder="Enter your email" required>
+    <button type="submit">Send OTP</button>
+</form>
+
+
+</div>
+
+{% endblock %}

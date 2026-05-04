@@ -1,0 +1,10 @@
+/* Fix selected option background */
+select option:checked {
+    background-color:  #cce5ff  !important; /* light blue */
+    color: black !important;
+}
+
+/* Optional hover */
+select option:hover {
+    background-color: #cceeff;
+}

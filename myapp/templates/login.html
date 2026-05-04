@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- 
+{% if messages %}
+    {% for message in messages %}
+        <div style="color: blue; text-align:center; margin:10px;">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %} -->
+
+<style>
+body {
+    background: #0b1f5b;
+    font-family: Arial, sans-serif;
+}
+
+.login-container {
+    width: 400px;
+    margin: 60px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.login-container h2 {
+    margin-bottom: 20px;
+    color: #0b1f5b;
+}
+
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.input-group label {
+    font-weight: bold;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 2px solid #f2c200;
+    border-radius: 6px;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: #0b1f5b;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background: #f2c200;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #e0b000;
+}
+
+.links {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.links a {
+    color: #0b1f5b;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+/* Messages */
+.message-box {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.message-box.error {
+    background: #ffdddd;
+    color: red;
+}
+
+.message-box.success {
+    background: #ddffdd;
+    color: green;
+}
+
+.message-box.info {
+    background: #ddeeff;
+    color: blue;
+}
+</style>
+
+<div class="login-container">
+
+
+<h2>Login</h2>
+
+<!-- Messages -->
+{% if messages %}
+    {% for message in messages %}
+        <div class="message-box {{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="input-group">
+        <label>Email</label>
+        <input type="email" name="email" value="{{ request.GET.email }}" required>
+    </div>
+
+    <div class="input-group">
+        <label>Password</label>
+        <input type="password" name="password" required>
+    </div>
+
+    <button type="submit" class="login-btn">Login</button>
+</form>
+
+<div class="links">
+    <a href="{% url 'first_time_login' %}" class="left-link">First time login?</a>
+    <a href="{% url 'forgot_password' %}" class="right-link">Forgot password?</a>
+</div>
+
+
+</div>
+
+{% endblock %}

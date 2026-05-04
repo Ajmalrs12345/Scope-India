@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+
+<!-- ===== YELLOW DIVIDER AFTER HEADER ===== -->
+<div class="yellow-divider"></div>
+
+
+<section class="contact-section">
+
+    <h1 class="main-title">SCOPE INDIA Locations & Contact Details</h1>
+
+    <div class="info-bar">
+    <h2>Center for Software, Networking, & Cloud Education</h2>
+    <p>
+        One of India's best Training destinations for Software, Networking, DevOps and Cloud Computing courses with 18 years of Industrial experience.
+        Over 1,000 students find their dream careers each year, and we have assisted more than 15,000 students so far.
+    </p>
+    </div>
+
+    <div class="contact-grid">
+
+        <!-- LEFT IMAGE CARD -->
+        <div class="image-card">
+            <img src="{% static 'images/contact-scope-india.webp' %}" alt="support">
+            <div class="overlay">
+                <h3>SCOPE INDIA is open 365 days a year</h3>
+                <p>Call us now if you are looking for an IT job or adding more skills to your career</p>
+            </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="card">
+            <h3>SCOPE INDIA Trivandrum, Kerala</h3>
+            <p>TC 25/1403/3, Athens Plaza, SS Kovil Road, Thampanoor, Trivandrum, Kerala 695001</p>
+
+            <div class="btn">9745936073</div>
+            <div class="btn">info@scopeindia.org</div>
+            <div class="btn">Location Route Map</div>
+        </div>
+
+        <!-- CARD -->
+        <div class="card">
+            <h3>SCOPE INDIA Technopark, Kerala</h3>
+            <p>Phase 1, Main Gate, Diamond Arcade, Near Technopark, Trivandrum</p>
+
+            <div class="btn">9745936073</div>
+            <div class="btn">technopark@scopeindia.org</div>
+            <div class="btn">Location Route Map</div>
+        </div>
+
+        <!-- CARD -->
+        <div class="card">
+            <h3>SCOPE INDIA Kochi, Kerala</h3>
+            <p>Vasanth Nagar Rd, near JLN Metro Station, Kaloor, Kochi, Kerala 682025</p>
+
+            <div class="btn">7592939481</div>
+            <div class="btn">kochi@scopeindia.org</div>
+            <div class="btn">Location Route Map</div>
+        </div>
+
+        <!-- CARD -->
+        <div class="card">
+            <h3>SCOPE INDIA Nagercoil 1, Tamil Nadu</h3>
+            <p>Near WCC College, Palace Rd, Nagercoil, Tamil Nadu 629001</p>
+
+            <div class="btn">8075536185</div>
+            <div class="btn">ngl@scopeindia.org</div>
+            <div class="btn">Location Route Map</div>
+        </div>
+
+        <!-- CARD -->
+        <div class="card">
+            <h3>SCOPE INDIA Nagercoil 2, Tamil Nadu</h3>
+            <p>Pharma Street, 5/2 Ward 28, Distillery Road, WCC Jn. Nagercoil</p>
+
+            <div class="btn">8075536185</div>
+            <div class="btn">ngl@scopeindia.org</div>
+            <div class="btn">Location Route Map</div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="contact-form-section">
+
+    <h2 class="form-title">Contact Us</h2>
+
+    {% if status == "success" %}
+        <p class="success-msg">✅ Email sent successfully!</p>
+    {% elif status == "error" %}
+        <p class="error-msg">❌ Unable to send email right now.</p>
+    {% endif %}
+
+    <form method="POST" class="contact-form">
+        {% csrf_token %}
+
+        <div class="input-group">
+            <label>Name</label>
+            <input type="text" name="name" required>
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" name="email" required>
+        </div>
+
+        <div class="input-group">
+            <label>Subject</label>
+            <input type="text" name="subject" required>
+        </div>
+
+        <div class="input-group">
+            <label>Message</label>
+            <textarea name="message" rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="send-btn">Send Email</button>
+    </form>
+
+</section>
+{% endblock %}

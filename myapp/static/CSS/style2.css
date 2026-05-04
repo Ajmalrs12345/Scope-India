@@ -1,0 +1,107 @@
+.scope-header {
+    background:
+        linear-gradient(to right, #071a55, #0c2f8f),
+        url("images/scopeindia-bkg.png");
+    background-size: cover;
+    color: white;
+}
+
+/* ===== TOP HEADER AREA ===== */
+.header-overlay {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 55px;
+}
+
+/* LEFT SECTION */
+.header-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    height: 72px;
+}
+
+.iso-text {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+    opacity: 0.85;
+}
+
+/* RIGHT SECTION */
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.rating-img {
+    height: 85px;
+}
+
+/* ===== NAVBAR ===== */
+.scope-nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 10px 55px 18px;
+    gap: 14px;
+}
+
+/* NAV LINKS */
+.scope-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 4px;
+    transition: all 0.25s ease;
+}
+
+/* HOVER */
+.scope-nav a:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* ACTIVE PAGE */
+.scope-nav a.active {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+/* HERO BUTTON */
+.scope-nav .hero {
+    border: 1px solid #ffd700;
+    color: #ffd700;
+}
+
+/* REGISTRATION BUTTON */
+.scope-nav .register {
+    background: #e60000;
+    font-weight: bold;
+}
+
+.scope-nav .register:hover {
+    background: #ff1a1a;
+}
+
+/* ===== RESPONSIVE (OPTIONAL BUT SAFE) ===== */
+@media (max-width: 768px) {
+
+    .header-overlay {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .scope-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 12px;
+    }
+
+    .rating-img {
+        height: 65px;
+    }
+}
